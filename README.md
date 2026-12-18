@@ -77,6 +77,30 @@ cp -r .claude/skills/job-tracker /your-project/.claude/skills/
 
 ---
 
+## 시연 / 배포
+
+| 항목 | 내용 |
+|------|------|
+| GitHub 저장소 | https://github.com/SeoyoungLee/job-tracker |
+| 스킬 경로 | `.claude/skills/job-tracker/SKILL.md` |
+| 호출 방법 | 새 대화에서 `"입사지원"` + 채용공고 URL |
+
+**시연 예시:**
+```
+사용자: 입사지원 https://www.jobkorea.co.kr/...
+
+Claude: [Mode 1 발동]
+📌 지원 현황 카드
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+회사명    : OO기업
+직무      : IT기획
+지원일    : 2026-12-18
+서류전형  : 🕐 대기 중
+...
+```
+
+---
+
 ## 평가 기준 대응
 
 | 기준 | 내용 |
