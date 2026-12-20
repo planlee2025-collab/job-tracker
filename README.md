@@ -103,7 +103,7 @@ cp -r .claude/skills/job-tracker /your-project/.claude/skills/
 
 | 항목 | 내용 |
 |------|------|
-| GitHub 저장소 | https://github.com/SeoyoungLee/job-tracker |
+| GitHub 저장소 | https://github.com/planlee2025-collab/job-tracker |
 | 스킬 경로 | `.claude/skills/job-tracker/SKILL.md` |
 | 호출 방법 | 새 대화에서 `"입사지원"` + 채용공고 URL |
 
