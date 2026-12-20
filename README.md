@@ -109,7 +109,7 @@ cp -r .claude/skills/job-tracker /your-project/.claude/skills/
 
 **시연 예시:**
 
-![job-tracker 스킬 실행 화면](demo.png)
+<img src="demo_mode0.png" width="700" alt="job-tracker 스킬 실행 화면">
 
 ```
 사용자: 입사지원 https://www.jobkorea.co.kr/...
