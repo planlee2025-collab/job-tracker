@@ -86,6 +86,9 @@ cp -r .claude/skills/job-tracker /your-project/.claude/skills/
 | 호출 방법 | 새 대화에서 `"입사지원"` + 채용공고 URL |
 
 **시연 예시:**
+
+![job-tracker 스킬 실행 화면](demo.png)
+
 ```
 사용자: 입사지원 https://www.jobkorea.co.kr/...
 
