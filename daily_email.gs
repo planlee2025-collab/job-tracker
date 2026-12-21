@@ -28,9 +28,9 @@ function sendDailyJobReport() {
 ${CAREER_PROFILE}
 
 출력 형식:
-⚠️ D-2 마감 공고가 있으면 상단에 알림 표시
+[D-2 마감 알림] 마감 임박 공고가 있으면 상단에 표시
 
-📋 오늘의 추천 채용공고 ${today}
+[오늘의 추천 채용공고 ${today}]
 
 1. [매칭률%] 회사명 — 직무
    채널: 사람인 / 잡코리아 / 원티드 / 리멤버 중 해당
@@ -63,10 +63,15 @@ IT전략기획·AI기획·DX기획·PMO 포지션 위주로 현실적으로 작�
 <html>
 <body style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:20px;">
   <h2 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:8px;">
-    📋 오늘의 추천 채용공고 — ${today}
+    [job-tracker] 오늘의 추천 채용공고 — ${today}
   </h2>
   <pre style="background:#f8f9fa;padding:16px;border-radius:8px;white-space:pre-wrap;font-size:14px;line-height:1.6;">${jobList}</pre>
-  <p style="color:#aaa;font-size:11px;margin-top:20px;">
+  <p style="text-align:center;margin-top:20px;">
+    <a href="https://claude.ai/artifact/Bc6JcDCsbxp4CVDqcaaLF3" style="color:#3498db;text-decoration:none;font-weight:bold;">
+      job-tracker 대시보드 보기
+    </a>
+  </p>
+  <p style="color:#aaa;font-size:11px;margin-top:8px;text-align:center;">
     job-tracker 스킬 · Claude Code · 자동 발송
   </p>
 </body>
