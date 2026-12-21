@@ -23,24 +23,24 @@ function sendDailyJobReport() {
   const apiKey = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
   const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
 
-  const prompt = `당신은 job-tracker 스킬입니다. 오늘(${today}) 아래 경력 프로필 구직자를 위한 추천 채용공고 5건을 만들어주세요.
+  const prompt = `당신은 job-tracker 스킬입니다. 오늘(${today}) 아래 경력 프로필 구직자를 위한 추천 채용공고 5건을 HTML로 작성하세요.
 
 ${CAREER_PROFILE}
 
-출력 형식:
-[D-2 마감 알림] 마감 임박 공고가 있으면 상단에 표시
+중요: 마크다운 코드블록 절대 사용 금지. \`\`\`html 같은 표시 없이 HTML 태그만 바로 출력하세요.
 
-[오늘의 추천 채용공고 ${today}]
+마감 D-2 공고가 있으면 맨 위에:
+<div style="background:#fee2e2;border:2px solid #e74c3c;border-radius:8px;padding:16px;margin-bottom:16px;"><b style="color:#e74c3c;">D-2 마감 알림</b><p style="margin:8px 0 0 0;color:#333;">회사명 - 직무 | 마감: 날짜</p></div>
 
-1. [매칭률%] 회사명 — 직무
-   채널: 사람인 / 잡코리아 / 원티드 / 리멤버 중 해당
-   마감: 날짜
-   주요 업무: 한 줄 요약
-   지원여부: 미결정
+각 공고 (채널별 검색 URL 규칙):
+- 사람인: https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=회사명
+- 원티드: https://www.wanted.co.kr/search?query=회사명
+- 잡코리아: https://www.jobkorea.co.kr/Search/?stext=회사명
+- 리멤버: https://career.rememberapp.co.kr/job/search?keyword=회사명
 
-(2~5번 동일 형식)
+<div style="border:1px solid #ddd;border-radius:8px;padding:16px;margin:12px 0;background:#fff;"><h3 style="margin:0 0 8px 0;color:#2c3e50;"><a href="채널URL" style="color:#2c3e50;text-decoration:none;">1. 회사명 - 직무</a> <span style="background:#3498db;color:white;padding:2px 8px;border-radius:12px;font-size:12px;">96%</span></h3><p style="margin:4px 0;color:#666;">채널: 사람인 | 고용형태: 정규직 | 근무지: 서울 | 마감: 날짜</p><p style="margin:8px 0 4px 0;">주요업무: 한 줄 요약</p><p style="margin:4px 0;color:#27ae60;">매칭 포인트: 경력 연결고리</p><p style="margin:4px 0;color:#e74c3c;">지원여부: 미결정</p></div>
 
-IT전략기획·AI기획·DX기획·PMO 포지션 위주로 현실적으로 작성해주세요.`;
+회사명을 URL 인코딩하여 각 채널 검색 링크로 연결하세요. IT전략기획·AI기획·DX기획·PMO 위주로 작성하세요. 반드시 HTML 태그만 출력하세요.`;
 
   try {
     const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
@@ -58,20 +58,24 @@ IT전략기획·AI기획·DX기획·PMO 포지션 위주로 현실적으로 작�
     });
 
     const jobList = JSON.parse(res.getContentText()).content[0].text;
+    // ```html 코드블록 제거 (Claude가 가끔 붙임)
+    const cleanHtml = jobList.replace(/^```html\s*/i, '').replace(/```\s*$/i, '').trim();
 
     const html = `
 <html>
-<body style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:20px;">
-  <h2 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:8px;">
+<body style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:20px;background:#f5f5f5;">
+  <h2 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:8px;background:#fff;padding:16px;border-radius:8px 8px 0 0;margin:0;">
     [job-tracker] 오늘의 추천 채용공고 — ${today}
   </h2>
-  <pre style="background:#f8f9fa;padding:16px;border-radius:8px;white-space:pre-wrap;font-size:14px;line-height:1.6;">${jobList}</pre>
-  <p style="text-align:center;margin-top:20px;">
-    <a href="https://claude.ai/artifact/Bc6JcDCsbxp4CVDqcaaLF3" style="color:#3498db;text-decoration:none;font-weight:bold;">
+  <div style="background:#fff;padding:16px;border-radius:0 0 8px 8px;">
+    ${cleanHtml}
+  </div>
+  <div style="text-align:center;margin-top:16px;">
+    <a href="https://claude.ai/artifact/Bc6JcDCsbxp4CVDqcaaLF3" style="background:#3498db;color:white;padding:10px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">
       job-tracker 대시보드 보기
     </a>
-  </p>
-  <p style="color:#aaa;font-size:11px;margin-top:8px;text-align:center;">
+  </div>
+  <p style="color:#aaa;font-size:11px;margin-top:16px;text-align:center;">
     job-tracker 스킬 · Claude Code · 자동 발송
   </p>
 </body>
