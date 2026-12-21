@@ -40,7 +40,7 @@ ${CAREER_PROFILE}
 
 <div style="border:1px solid #ddd;border-radius:8px;padding:16px;margin:12px 0;background:#fff;"><h3 style="margin:0 0 8px 0;color:#2c3e50;"><a href="채널URL" style="color:#2c3e50;text-decoration:none;">1. 회사명 - 직무</a> <span style="background:#3498db;color:white;padding:2px 8px;border-radius:12px;font-size:12px;">96%</span></h3><p style="margin:4px 0;color:#666;">채널: 사람인 | 고용형태: 정규직 | 근무지: 서울 | 마감: 날짜</p><p style="margin:8px 0 4px 0;">주요업무: 한 줄 요약</p><p style="margin:4px 0;color:#27ae60;">매칭 포인트: 경력 연결고리</p><p style="margin:4px 0;color:#e74c3c;">지원여부: 미결정</p></div>
 
-회사명을 URL 인코딩하여 각 채널 검색 링크로 연결하세요. IT전략기획·AI기획·DX기획·PMO 위주로 작성하세요. 반드시 HTML 태그만 출력하세요.`;
+회사명을 URL에 넣어 채널 검색 링크로 연결하세요. IT전략기획·AI기획·DX기획·PMO 위주로 작성하세요. 반드시 HTML 태그만 출력하세요. 각 공고 div는 반드시 </div>로 닫으세요. 5개 공고 div가 모두 닫힌 후 추가 내용 없이 끝내세요.`;
 
   try {
     const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
