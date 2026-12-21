@@ -120,6 +120,41 @@
 
 ---
 
+## 6-2. 이메일 자동 발송 (확장 기능)
+
+### 개요
+Claude 스킬은 대화를 시작해야 동작하는 구조로, 완전 자동 실행이 불가능하다.  
+이를 보완하기 위해 **Google Apps Script + Claude API** 조합으로 매일 아침 이메일 발송을 구현한다.
+
+### 구조
+```
+Google Apps Script (매일 09:00 자동 실행)
+  → Claude API 호출 (경력 프로필 + 공고 발굴 프롬프트)
+  → 추천 공고 5건 생성
+  → Gmail 발송 (planlee2025@gmail.com)
+```
+
+### 요구사항
+| 요구사항 | 내용 |
+|----------|------|
+| 발송 시각 | 매일 오전 9시 (Asia/Seoul) |
+| 수신 이메일 | planlee2025@gmail.com |
+| 발송 내용 | 추천 공고 5건 (매칭률%, 채널, 마감일, 주요업무) + D-2 알림 |
+| 스크립트 파일 | `daily_email.gs` |
+| API Key 관리 | Google Apps Script 스크립트 속성에 저장 (코드에 미포함) |
+
+### 설정 방법
+1. [script.google.com](https://script.google.com) → 새 프로젝트
+2. `daily_email.gs` 내용 붙여넣기
+3. 프로젝트 설정 → 스크립트 속성 → `ANTHROPIC_API_KEY` 추가
+4. 트리거 추가 → `sendDailyJobReport` → 시간 기반 → 매일 오전 9시
+
+### 범위 외
+- 실제 채용사이트 실시간 크롤링 (Claude API 특성상 불가)
+- 공고 클릭 링크 (가상 공고이므로 미포함)
+
+---
+
 ## 7. 성공 지표
 
 - 채용공고 처리 시간: 기존 15분 → 목표 2분 이내
